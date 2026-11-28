@@ -287,3 +287,19 @@ svg.ul-band{position:absolute;inset:0;pointer-events:none;overflow:visible;z-ind
 @media (max-width:720px){.vis{transform:none}}
 
 #waffle,#solarbars,#towers,#plants{position:relative}
+
+/* headline types on: characters rise in sequence, caret retires when it lands.
+   The whole string stays in the DOM, so a reader with no JS or reduced motion
+   gets the plain title, and the h1 carries the full text as an aria-label. */
+#hero-title.is-typing .tt-w{display:inline-block;white-space:nowrap}
+#hero-title.is-typing .tt-ch{display:inline-block;opacity:0;transform:translateY(.16em);
+  animation:ttCh 320ms cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(320ms + var(--i) * 58ms)}
+#hero-title.is-typing .tt-caret{display:inline-block;width:.07em;height:.84em;margin-left:.05em;background:#8EC5FF;
+  vertical-align:-.04em;animation:ttCaretOut 200ms ease forwards;
+  animation-delay:calc(340ms + var(--n) * 58ms)}
+@keyframes ttCh{to{opacity:1;transform:none}}
+@keyframes ttCaretOut{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  #hero-title .tt-ch{opacity:1;transform:none;animation:none}
+  #hero-title .tt-caret{display:none}
+}

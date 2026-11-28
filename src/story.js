@@ -361,3 +361,38 @@
   window.addEventListener("hashchange", route);
   route();
 })();
+
+/* ---------- headline types on ---------- */
+(function () {
+  var h = document.getElementById("hero-title");
+  if (!h) return;
+  var text = h.textContent.trim();
+  h.setAttribute("aria-label", text);
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  var frag = document.createDocumentFragment();
+  var words = text.split(" ");
+  var i = 0;
+  words.forEach(function (word, wi) {
+    var w = document.createElement("span");
+    w.className = "tt-w";
+    w.setAttribute("aria-hidden", "true");
+    for (var c = 0; c < word.length; c++) {
+      var s = document.createElement("span");
+      s.className = "tt-ch";
+      s.style.setProperty("--i", i++);
+      s.textContent = word.charAt(c);
+      w.appendChild(s);
+    }
+    frag.appendChild(w);
+    if (wi < words.length - 1) frag.appendChild(document.createTextNode(" "));
+  });
+  var caret = document.createElement("span");
+  caret.className = "tt-caret";
+  caret.setAttribute("aria-hidden", "true");
+  frag.appendChild(caret);
+  h.textContent = "";
+  h.appendChild(frag);
+  h.style.setProperty("--n", i);
+  h.classList.add("is-typing");
+})();
