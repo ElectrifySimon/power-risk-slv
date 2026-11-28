@@ -66,3 +66,12 @@ Notes:
 - build.py loads one file and substitutes {{token}} figures into story.html from DATA.derived, so numbers in prose cannot drift from the tables.
 - Register download switched from CSV to one JSON (el_salvador_power_risk.json) carrying counts, measures, derived figures and the register rows on screen.
 - Verified: live page label Download JSON, payload 43,361 bytes, 136 register rows, 10 top-level keys, no console errors; story figures equal to the previous hardcoded text.
+
+## 28 November 2026 - the headline typewriter is load-bearing
+
+The typing effect on "Power under pressure" comes from one line inside `vendor/hero-react.js`:
+`Af.textContent=""` then `createRoot(Af).render(<A0 text="Power under pressure" as="span" typingSpeed={55} initialDelay={300} showCursor cursorCharacter="|" cursorColor="#FFD6AA" />)`.
+
+It was removed during a QA pass and replaced with a class toggle. Every later test read "no typing" and it was called dead code. It was not dead, it was unplugged. Restoring the mount call brings the effect back with no other change.
+
+Measured live at 390: 18 characters, first glyph at 1.5 s, last at 6.8 s, cursor stays. The `.text-type__sr` span is clipped to 1px, so the duplicate title is screen-reader only, not visible. Do not remove this mount again without replacing it with a working one.
