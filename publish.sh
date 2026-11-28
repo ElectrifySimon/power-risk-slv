@@ -21,7 +21,7 @@ npx --yes staticrypt@3.5.4 gated/index.html \
   --short \
   --template-title "Power under pressure" \
   --template-instructions "Passphrase required" \
-  --template-button "Print" \
+  --template-button "Open" \
   --template-color-primary "#0073AB" \
   --template-color-secondary "#152330"
 
