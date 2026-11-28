@@ -19,9 +19,10 @@ npx --yes staticrypt@3.5.4 gated/index.html \
   --directory gated \
   --remember 0 \
   --short \
+  --template gate/ticket.html \
   --template-title "Power under pressure" \
   --template-instructions "Passphrase required" \
-  --template-button "Open" \
+  --template-button "Print" \
   --template-color-primary "#0073AB" \
   --template-color-secondary "#152330"
 
