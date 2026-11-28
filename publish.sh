@@ -19,7 +19,6 @@ npx --yes staticrypt@3.5.4 gated/index.html \
   --directory gated \
   --remember 0 \
   --short \
-  --template gate/ticket.html \
   --template-title "Power under pressure" \
   --template-instructions "Passphrase required" \
   --template-button "Print" \
