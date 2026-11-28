@@ -1,0 +1,8 @@
+{
+  "reveal": "#open-dash",
+  "tabs": ["#tab-results", "#tab-measures", "#tab-method", "#tab-register"],
+  "tab_count": 4,
+  "controls": ["#c-haz button", "#c-per button"],
+  "watch": "#kpis",
+  "download": "#dl-reg"
+}
