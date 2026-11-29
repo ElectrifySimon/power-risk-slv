@@ -12,6 +12,10 @@
   <img alt="stack" src="https://img.shields.io/badge/single%20HTML%20file-9AA3AD?style=flat-square&labelColor=0E1116">
   <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/power-risk-slv?style=flat-square&color=9AA3AD&labelColor=0E1116">
 </p>
+<p align="center">
+  <img src="assets/screenshot.png" alt="Screenshot of Power under pressure" width="900">
+</p>
+
 
 ## What it shows
 
