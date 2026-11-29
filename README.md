@@ -47,5 +47,3 @@ The page is one self-contained file: CSS, JS, fonts (Montserrat and Inter, SIL O
 ## Licence
 
 MIT. See `LICENSE`.
-
-
