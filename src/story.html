@@ -42,7 +42,7 @@
         <p class="vis-title"><svg class="ic" aria-hidden="true"><use href="#i-hydro"/></svg>19 hydropower plants</p>
         <div class="plants" id="plants"></div>
         <div class="vlegend"><span><i style="background:#B03218"></i>High or critical drought risk</span><span><i style="background:rgba(233,241,248,.28)"></i>Lower risk</span></div>
-        <p class="vis-note">Each square is one plant. Dark squares are at high or critical drought risk.</p>
+        <p class="vis-note">Each square is one plant. Red squares are at high or critical drought risk, grey squares lower.</p>
       </div>
       <div class="vis" data-vis="solar">
         <p class="vis-title"><svg class="ic" aria-hidden="true"><use href="#i-solar"/></svg>{{solar_n}} solar PV installations</p>
@@ -55,7 +55,7 @@
         <p class="vis-title"><svg class="ic" aria-hidden="true"><use href="#i-tower"/></svg>{{n_towers}} transmission towers</p>
         <div class="towers" id="towers"></div>
         <div class="vlegend"><span><i style="background:#5C7285"></i>Low</span><span><i style="background:#8FB4CE"></i>Moderate</span><span><i style="background:#0073AB"></i>High</span></div>
-        <p class="vis-note">Near term, {{tower_flood_near_n}} towers at high or critical flood risk ({{tower_flood_near_pct}}%). By 2041&ndash;2070, {{tower_flood_mid_n}} ({{tower_flood_mid_pct}}%).</p>
+        <p class="vis-note">Near term, {{tower_flood_near_n}} towers at high or critical flood risk ({{tower_flood_near_pct}}%). By 2041 to 2070, {{tower_flood_mid_n}} ({{tower_flood_mid_pct}}%).</p>
       </div>
     </div>
   </div>
@@ -64,70 +64,70 @@
     <article class="s-step on" data-vis="map" data-haz="flood">
       <span class="k"><svg class="ic" aria-hidden="true"><use href="#i-story"/></svg>The country</span>
       <h3>A small country on the front line</h3>
-      <p>El Salvador is the smallest and most densely populated country in Central America. It sits in the Central American Dry Corridor and in the path of tropical storms.</p>
-      <p>Hurricane Mitch in 1998, Tropical Storm Agatha in 2010 and Tropical Storm Amanda in 2020 all caused flooding and landslides that damaged infrastructure and cut power.</p>
+      <p>El Salvador is the smallest country in Central America and the most densely populated, and both facts shape what a hazard does to its grid. It sits inside the Central American Dry Corridor, a stretch of the isthmus where dry years and violent rain alternate sharply, and in the path of the tropical storms that cross from the Caribbean.</p>
+      <p>Three storms in living memory show the mechanism. Hurricane Mitch in 1998, Tropical Storm Agatha in 2010 and Tropical Storm Amanda in 2020 each brought flooding and landslides that damaged infrastructure and cut power. This assessment asks which parts of the grid would fail next, and how badly.</p>
     </article>
 
     <article class="s-step" data-vis="map" data-haz="flood">
       <span class="k"><svg class="ic" aria-hidden="true"><use href="#i-flood"/></svg>Floods</span>
       <h3>Heavier rain, mostly in the east</h3>
-      <p>Maximum five-day rainfall, the indicator used for flood threat, rises over the century. It rises most in the eastern and central regions.</p>
+      <p>Flood is measured as Rx5day, the heaviest rain that falls across five consecutive days, because a week of rain saturates the ground and fills the rivers in a way a single downpour does not. Rainfall rises across the century, and most in the east and centre.</p>
     </article>
 
     <article class="s-step" data-vis="map" data-haz="drought">
       <span class="k"><svg class="ic" aria-hidden="true"><use href="#i-drought"/></svg>Droughts</span>
       <h3>Longer dry spells in the south and east</h3>
-      <p>The number of consecutive dry days increases, especially in the south and east. This affects water for hydropower, cooling at thermal plants and the crops that feed biomass plants.</p>
+      <p>Drought is counted in consecutive dry days, the longest run in the year with almost no rain, and that run lengthens, especially in the south and east. Drought matters in three places at once: the water that turns hydropower turbines, the cooling water that thermal plants draw, and the crops that become biomass fuel.</p>
     </article>
 
     <article class="s-step" data-vis="map" data-haz="heat">
       <span class="k"><svg class="ic" aria-hidden="true"><use href="#i-heat"/></svg>Heatwaves</span>
       <h3>Very hot days everywhere</h3>
-      <p>The number of very hot days rises sharply across the whole country, most in the south. Average temperatures could rise by 1.5&ndash;2.5&nbsp;&deg;C by mid-century.</p>
+      <p>Heat is counted in very hot days, meaning days above the 95th percentile of the local temperature record, so the number is relative to what people in a place are used to. It rises sharply across the whole country, and fastest in the south.</p>
     </article>
 
     <article class="s-step" data-vis="waffle" data-waffle="s">
       <span class="k"><svg class="ic" aria-hidden="true"><use href="#i-method"/></svg>Method</span>
       <h3>From hazard maps to asset risk</h3>
-      <p>IRENA&rsquo;s Climate Risk Assessment Tool combines the climate projections with the location of every asset, and with how sensitive each asset type is and how well it can adapt. Every asset gets a risk score for each hazard and period: low, moderate, high or critical.</p>
+      <p>IRENA's Climate Risk Assessment Tool scores every asset against every hazard in two steps. The tool places each plant, substation and tower on the climate projection for its own coordinates, then adjusts that hazard for how sensitive the asset type is and how far it can adapt, so two substations under the same rainfall can end up in different classes.</p>
+      <p>The output is one of four classes for each asset, hazard and period: low, moderate, high or critical. Both windows, 2015 to 2044 and 2041 to 2070, overlap by four years, so read them as two views of one trend, with four years counted twice.</p>
     </article>
 
     <article class="s-step" data-vis="waffle" data-waffle="s">
       <span class="k"><svg class="ic" aria-hidden="true"><use href="#i-substation"/></svg>Substations &middot; near term</span>
       <h3>More than half of substations already at high flood risk</h3>
-      <p>Of the country&rsquo;s {{n_substations}} substations, {{sub_flood_near_n}} ({{sub_flood_near_pct}}%) face high or critical flood risk in the near term, {{sub_flood_near_critical}} of them critical.</p>
+      <p>Of the country's {{n_substations}} substations, {{sub_flood_near_n}} face high or critical flood risk in the near term, which is {{sub_flood_near_pct}}% of the total, and {{sub_flood_near_critical}} of those are critical. A flooded substation is out of service until the equipment is dried and tested, and the feeders it serves are out with it.</p>
     </article>
 
     <article class="s-step" data-vis="waffle" data-waffle="m">
       <span class="k"><svg class="ic" aria-hidden="true"><use href="#i-substation"/></svg>Substations &middot; mid-century</span>
       <h3>Four in five by mid-century</h3>
-      <p>By 2041&ndash;2070 this rises to {{sub_flood_mid_n}} substations ({{sub_flood_mid_pct}}%), with {{sub_flood_mid_critical}} at critical risk. For transmission substations, the backbone of the grid, it reaches {{tsub_flood_mid_pct}}%.</p>
+      <p>By 2041 to 2070 the count rises to {{sub_flood_mid_n}}, or {{sub_flood_mid_pct}}% of all substations, with {{sub_flood_mid_critical}} at critical risk. The backbone does worst: {{tsub_flood_mid_pct}}% of transmission substations reach high or critical risk, and those are the nodes that move power between regions.</p>
     </article>
 
     <article class="s-step" data-vis="waffle" data-waffle="heat">
       <span class="k"><svg class="ic" aria-hidden="true"><use href="#i-heat"/></svg>Heat</span>
       <h3>Every substation feels the heat</h3>
-      <p>Heat puts transformers under stress. In the near term, {{sub_heat_near_n}} substations face high heatwave risk. By mid-century, all {{sub_heat_mid_n}} do.</p>
+      <p>Heat works through the transformer. A unit running in hotter air sheds heat more slowly and carries less load, on the same days that demand peaks. In the near term {{sub_heat_near_n}} substations face high heatwave risk; by mid-century all {{sub_heat_mid_n}} do.</p>
     </article>
 
     <article class="s-step" data-vis="hydro">
       <span class="k"><svg class="ic" aria-hidden="true"><use href="#i-hydro"/></svg>Hydropower</span>
       <h3>Hydropower depends on rain</h3>
-      <p>10 of the 19 hydropower plants face high or critical drought risk in both periods. Most are smaller plants.</p>
-      <p>The large reservoirs on the Lempa river rely on sub-basins that extend into Guatemala and Honduras. Planning for them has to look beyond the border.</p>
+      <p>{{hydro_drought_n}} of the {{hydro_n}} hydropower plants face high or critical drought risk in both periods, which is half the fleet by count. By capacity it is {{hydro_drought_mw}} MW out of {{hydro_mw}} MW, about {{hydro_drought_cap_pct}}%, because the megawatts fall in the low and moderate classes. The two measures disagree, and the second one decides whether the lights stay on.</p>
+      <p>The large reservoirs on the Lempa river depend on sub-basins that reach into Guatemala and Honduras, so a drought plan for those plants is a foreign policy question as much as an engineering one.</p>
     </article>
 
     <article class="s-step" data-vis="solar">
       <span class="k"><svg class="ic" aria-hidden="true"><use href="#i-solar"/></svg>Solar PV</span>
       <h3>Solar panels lose efficiency in the heat</h3>
-      <p>The country has {{solar_n}} solar PV installations, most of them small distributed systems. Today, {{solar_heat_near_moderate_pct}}% face moderate heatwave risk.</p>
-      <p>By mid-century, almost all of them do, and the panels themselves lose output as temperatures climb.</p>
+      <p>El Salvador has {{solar_n}} solar PV installations, most of them small and distributed. Today {{solar_heat_near_moderate_pct}}% sit at moderate heatwave risk; by mid-century almost all do, and one moves to critical. A panel loses output as its cells heat, which is why the same array produces less in a hotter country.</p>
     </article>
 
     <article class="s-step" data-vis="towers">
       <span class="k"><svg class="ic" aria-hidden="true"><use href="#i-tower"/></svg>Transmission</span>
       <h3>Towers follow the same curve</h3>
-      <p>Transmission towers at high or critical flood risk rise from {{tower_flood_near_pct}}% to {{tower_flood_mid_pct}}%, and {{tower_flood_mid_n}} of the {{n_towers}} towers reach that level by 2041&ndash;2070.</p>
+      <p>Transmission towers at high or critical flood risk rise from {{tower_flood_near_pct}}% to {{tower_flood_mid_pct}}% of {{n_towers}} towers, which is {{tower_flood_near_n}} today and {{tower_flood_mid_n}} by 2041 to 2070. A tower that goes down takes the span either side of it out of service until the line is rebuilt.</p>
     </article>
   </div>
 </section>
@@ -135,7 +135,7 @@
 <section class="s-cta">
   <div class="glow" aria-hidden="true"></div>
   <h2>Risk can be reduced</h2>
-  <p>Raised equipment, flood barriers, dry cooling and dynamic line rating all move the score. The dashboard holds every number behind this story, the measures by asset and hazard, and the full register.</p>
+  <p>Raised equipment, flood barriers, dry cooling and dynamic line rating all move the score. Dynamic line rating sets a line's limit from the weather it is actually in, so a windy day carries more power than a fixed assumption allows. The dashboard holds every number behind this story, the measures by asset and hazard, and the full register.</p>
   <button class="cta-btn" id="open-dash" type="button">
     Open the dashboard
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg>

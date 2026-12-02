@@ -116,6 +116,9 @@ def main():
         den = sum(sum(v) for v in MW[haz][per].values())
         return pct(num, den) if den else 0
 
+    def cap_mw(haz, per, ids, classes=(0, 1, 2, 3)):
+        return sum(MW[haz][per][i][c] for i in ids for c in classes)
+
     derived = {
         "n_assets": total,
         "n_generation": n_gen,
@@ -145,6 +148,14 @@ def main():
         "tower_flood_near_pct": pct(hc("flood", "s", ["tower"]), n_tower),
         "tower_flood_mid_n": hc("flood", "m", ["tower"]),
         "tower_flood_mid_pct": pct(hc("flood", "m", ["tower"]), n_tower),
+
+        "hydro_n": near["hydro"],
+        "hydro_drought_n": hc("drought", "s", ["hydro"]),
+        "hydro_drought_mw": round(cap_mw("drought", "s", ["hydro"], (2, 3)), 1),
+        "hydro_mw": round(cap_mw("drought", "s", ["hydro"])),
+        "hydro_drought_cap_pct": round(
+            100.0 * cap_mw("drought", "s", ["hydro"], (2, 3)) / cap_mw("drought", "s", ["hydro"]), 1
+        ),
 
         "solar_n": near["solar"],
         "solar_heat_near_moderate_pct": pct(N["heat"]["s"]["solar"][1], near["solar"]),

@@ -89,7 +89,7 @@ h1{font:700 clamp(38px,4.5vw,58px)/1.02 Montserrat,sans-serif;letter-spacing:-.0
 .maplabel{position:absolute;z-index:4;font:600 11px Inter,sans-serif;background:rgba(21,35,48,.88);color:#fff;padding:4px 8px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .12s}
 .maplabel.on{opacity:1}
 .mapscale{position:absolute;z-index:3;right:16px;bottom:14px;display:flex;align-items:center;gap:8px;
-  background:rgba(255,255,255,.86);padding:6px 9px;border-radius:8px;box-shadow:var(--e1);font:500 10px Inter,sans-serif;color:var(--muted)}
+  background:rgba(255,255,255,.86);padding:6px 9px;border-radius:8px;box-shadow:var(--e1);font:500 11.5px Inter,sans-serif;color:var(--muted)}
 .mapscale i{display:block;width:88px;height:8px;border-radius:2px;background:linear-gradient(90deg,#EAF2F8,#8FB9D6,#2C7CAA)}
 
 /* ---------- controls ---------- */
@@ -146,7 +146,7 @@ select,input[type=search]{font:400 13.5px Inter,sans-serif;color:var(--ink);back
 .bl{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center}
 .pl{font:500 11px Inter,sans-serif;color:var(--muted);letter-spacing:.02em}
 .bar{height:16px;border-radius:4px;overflow:hidden;display:flex;background:#E3EAF1}
-.seg-b{height:100%;display:flex;align-items:center;justify-content:center;font:600 9.5px Inter,sans-serif;
+.seg-b{height:100%;display:flex;align-items:center;justify-content:center;font:600 10.5px Inter,sans-serif;
   transition:filter .12s;cursor:default}
 .seg-b:hover{filter:brightness(1.06)}
 .seg-b.low{color:var(--ink2)}
@@ -154,7 +154,7 @@ select,input[type=search]{font:400 13.5px Inter,sans-serif;color:var(--ink);back
 .seg-b.high{color:#fff}
 .seg-b.crit{color:#fff}
 .hc{text-align:right;font:600 13px Inter,sans-serif;color:var(--ink)}
-.hc small{display:block;font:400 10px Inter,sans-serif;color:var(--muted);letter-spacing:.04em}
+.hc small{display:block;font:400 11.5px Inter,sans-serif;color:var(--muted);letter-spacing:.04em}
 .note{font-size:12px;color:var(--muted);margin:16px 0 0}
 
 /* measures */
@@ -288,7 +288,7 @@ footer .disclaimer{color:#5F6E7D;font-size:11.5px;line-height:1.55;max-width:98c
   .kpis{grid-template-columns:1fr 1fr;gap:8px}
   .kpi{padding:13px 12px 13px}
   .kpi .v{font-size:23px}
-  .kpi .l{font-size:10px;letter-spacing:.05em}
+  .kpi .l{font-size:11px;letter-spacing:.05em}
   .kpi .c{font-size:11px}
   .kpi .kico{top:10px;right:11px}
   .kpi .kico .ic{width:16px;height:16px}
@@ -315,7 +315,7 @@ footer .disclaimer{color:#5F6E7D;font-size:11.5px;line-height:1.55;max-width:98c
 @media (max-width:560px){
   .mast .edition,.mast .sep{display:none}
   .mast{gap:10px;padding-top:16px}
-  .mast .org{font-size:10.5px;letter-spacing:.06em}
+  .mast .org{font-size:11.5px;letter-spacing:.06em}
   .mast .right{margin-left:auto}
 }
 .tab .ic{width:20px;height:20px;flex:0 0 20px}
