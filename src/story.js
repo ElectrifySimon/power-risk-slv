@@ -87,9 +87,9 @@
   }
   var SUBS = ["tsub", "dsub"];
   var WF = {
-    s: { arr: totals("flood", "s", SUBS), title: "159 substations", note: "Near term, 2015\u20132044: 89 of 159 at high or critical flood risk, 16 of them critical." },
-    m: { arr: totals("flood", "m", SUBS), title: "159 substations", note: "2041\u20132070: 128 of 159 at high or critical flood risk, 47 of them critical." },
-    heat: { arr: totals("heat", "m", SUBS), title: "159 substations", note: "2041\u20132070: all 159 at high or critical heatwave risk, against 14 in the near term." }
+    s: { arr: totals("flood", "s", SUBS), title: "159 substations", note: "Near term, 2015 to 2044: 89 of 159 at high or critical flood risk, 16 of them critical." },
+    m: { arr: totals("flood", "m", SUBS), title: "159 substations", note: "2041 to 2070: 128 of 159 at high or critical flood risk, 47 of them critical." },
+    heat: { arr: totals("heat", "m", SUBS), title: "159 substations", note: "2041 to 2070: all 159 at high or critical heatwave risk, against 14 in the near term." }
   };
   /* ---------- ECharts ---------- */
   var CLASSCOL = ["#5C7285", "#8FB4CE", "#0073AB", "#B03218"];
@@ -193,7 +193,7 @@
     }, true);
   }
 
-  function fmtN2(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009"); }
+  function fmtN2(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 
   function buildSolar() {
     if (CUR.solar) return;
@@ -203,7 +203,7 @@
     var tn = t(near), tm = t(mid);
     var riskN = near[1], riskM = mid[1];
     var lead = document.getElementById("solar-lead");
-    if (lead) lead.innerHTML = fmtN2(riskN) + " installations at moderate heat risk today. By 2041&ndash;2070 it is " +
+    if (lead) lead.innerHTML = fmtN2(riskN) + " installations at moderate heat risk today. By 2041 to 2070 it is " +
       fmtN2(riskM) + ", 99.7% of the fleet.";
 
     var c = chart("solarbars"); if (!c) return;
@@ -220,14 +220,14 @@
         borderColor: "rgba(142,197,255,.3)", textStyle: { color: "#E9F1F8", fontSize: 12 },
         formatter: function (ps) {
           var i = ps[0].dataIndex, arr = i === 0 ? AN : BN, tot2 = i === 0 ? tm : tn;
-          return (i === 0 ? "2041\u20132070" : "2015\u20132044") + "<br/>" + ps.map(function (p2, k) {
+          return (i === 0 ? "2041 to 2070" : "2015 to 2044") + "<br/>" + ps.map(function (p2, k) {
             var v2 = arr[k] || 0;
             return p2.marker + p2.seriesName + ": " + fmtN2(v2) + " (" + Math.round((v2 / tot2) * 100) + "%)";
           }).join("<br/>");
         } },
       xAxis: { type: "value", max: 100, axisLabel: { color: "rgba(233,241,248,.6)", fontSize: 10, formatter: "{value}%" },
         splitLine: { lineStyle: { color: "rgba(255,255,255,.07)" } }, axisLine: { show: false } },
-      yAxis: { type: "category", data: ["2041\u20132070", "2015\u20132044"],
+      yAxis: { type: "category", data: ["2041 to 2070", "2015 to 2044"],
         axisLabel: { color: "rgba(233,241,248,.8)", fontSize: 11.5 }, axisTick: { show: false }, axisLine: { show: false } },
       series: names.map(function (n, i) {
         return {
@@ -260,7 +260,7 @@
         borderColor: "rgba(142,197,255,.3)", textStyle: { color: "#E9F1F8", fontSize: 12 } },
       xAxis: { type: "value", max: 100, axisLabel: { color: "rgba(233,241,248,.6)", fontSize: 10, formatter: "{value}%" },
         splitLine: { lineStyle: { color: "rgba(255,255,255,.07)" } }, axisLine: { show: false } },
-      yAxis: { type: "category", data: ["2041\u20132070", "2015\u20132044"],
+      yAxis: { type: "category", data: ["2041 to 2070", "2015 to 2044"],
         axisLabel: { color: "rgba(233,241,248,.8)", fontSize: 11.5 }, axisTick: { show: false }, axisLine: { show: false } },
       series: [
         { name: "track", type: "bar", barWidth: 26, silent: true, data: [100, 100], barGap: "-100%",

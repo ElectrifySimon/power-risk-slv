@@ -161,11 +161,23 @@ def main():
         "solar_heat_near_moderate_pct": pct(N["heat"]["s"]["solar"][1], near["solar"]),
     }
 
+    per_out = {k: v.replace("\u2013", " to ") for k, v in src["PER"].items()}
+    ind_fix = {
+        "Rx5day \u2013 max. 5-day rainfall": "Rx5day, the maximum rainfall over five days",
+        "CDD \u2013 consecutive dry days": "CDD, the longest run of consecutive dry days",
+        "TX95 \u2013 number of very hot days": "TX95, the number of very hot days",
+    }
+    haz_out = {}
+    for k, v in src["HAZ"].items():
+        v = dict(v)
+        v["ind"] = ind_fix.get(v["ind"], v["ind"])
+        haz_out[k] = v
+
     out = {
         "meta": src["meta"],
-        "PER": src["PER"],
+        "PER": per_out,
         "CATS": src["CATS"],
-        "HAZ": src["HAZ"],
+        "HAZ": haz_out,
         "ASSETS": src["ASSETS"],
         "DEF": src["DEF"],
         "N": N,

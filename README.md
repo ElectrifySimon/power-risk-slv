@@ -23,7 +23,7 @@
 - Risk by asset type, by number of assets and by installed capacity.
 - Resilience measures by asset group and hazard.
 - The scoring method, with a calculator you can move.
-- A register of every asset group, hazard, period and risk class, downloadable as CSV.
+- A register of every asset group, hazard, period and risk class, downloadable as JSON.
 
 ## Data
 

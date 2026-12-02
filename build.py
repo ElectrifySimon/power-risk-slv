@@ -119,7 +119,7 @@ def _v(path):
 
 
 def fmt_num(v):
-    s = f"{v:,}".replace(",", "&nbsp;")
+    s = f"{v:,}"
     return s
 
 

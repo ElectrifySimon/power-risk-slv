@@ -17,7 +17,7 @@
   var hc = function (a) { return a[2] + a[3]; };
   var pct = function (v, t) { return t ? (v / t) * 100 : 0; };
   var fp = function (p) { return p === 0 ? "0%" : (p < 1 ? "<1%" : Math.round(p) + "%"); };
-  var nbsp = function (s) { return s.replace(/,/g, "\u00A0"); };
+  var nbsp = function (s) { return s; }; // English grouping: commas stay
   var fmtN = function (v) { return nbsp(Math.round(v).toLocaleString("en-US")); };
   var fmtMW = function (v) {
     if (v >= 10) return nbsp(Math.round(v).toLocaleString("en-US"));
@@ -213,6 +213,7 @@
           var line = document.createElement("div"); line.className = "bl";
           line.innerHTML = '<div class="pl">' + (pers.length > 1 ? PER[p] : "") + "</div>";
           var bar = document.createElement("div"); bar.className = "bar";
+          var filled = arr.filter(function (v) { return v > 0; }).length;
           arr.forEach(function (v, i) {
             if (!v) return;
             var w = pct(v, t);
@@ -220,7 +221,7 @@
             seg.className = "seg-b " + CLS[i];
             seg.style.width = w + "%";
             seg.style.background = COL[CLS[i]];
-            if (w >= 12) seg.textContent = fp(w);
+            if (w >= 12 && filled > 1) seg.textContent = fp(w);
             seg.setAttribute("title",
               a.name + " \u00B7 " + PER[p] + " \u00B7 " + CATS[i] + " risk: " +
               (S.met === "n" ? fmtN(v) + " " + (v === 1 ? "asset" : "assets") : fmtMW(v) + " MW") + " (" + fp(w) + ")");
@@ -232,7 +233,7 @@
         row.appendChild(bars);
         var hcbox = document.createElement("div");
         hcbox.className = "hc";
-        hcbox.innerHTML = hshare + "<small>high + crit.</small>";
+        hcbox.innerHTML = hshare + "<small>high or critical</small>";
         row.appendChild(hcbox);
         ch.appendChild(row);
       });
@@ -329,7 +330,8 @@ function chipIcon(name) {
       var card = document.createElement("div"); card.className = "mcard";
       card.innerHTML = '<div class="mhead">' + chipIcon(m.a) + "<span>" + m.a + '</span><span class="haz"><svg class="ic" aria-hidden="true" style="color:' + HAZCOL[m.h] + '"><use href="#i-' + m.h + '"/></svg>' + HAZ[m.h].name + "</span></div>" +
         '<div class="mbody"><div class="minibar">' + bar + "</div>" +
-        '<p class="cap">' + fp(pct(hc(arr), t)) + " of " + m.a.toLowerCase() + " at high or critical risk, " + PER.m + "</p>" +
+        '<p class="cap">' + fp(pct(hc(arr), t)) + " of " + m.a.charAt(0).toLowerCase() + m.a.slice(1) + " at high or critical risk, " + PER.m + "</p>" +
+        (hc(arr) === 0 ? '<p class="cap" style="margin-top:4px;color:var(--muted)">No asset in this group reaches high or critical risk under this hazard. The measures are listed for completeness.</p>' : "") +
         "<h4>Potential impacts</h4><p>" + m.imp + "</p>" +
         "<h4>Resilience measures</h4><ul>" + m.m.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>";
       g.appendChild(card);
@@ -453,7 +455,7 @@ function chipIcon(name) {
       frag.appendChild(tr);
     });
     tb.appendChild(frag);
-    $("#rcount").textContent = "Showing all " + rows.length + " rows";
+    $("#rcount").textContent = (rows.length === ROWS.length ? "Showing all " + rows.length + " rows" : "Showing " + rows.length + " of " + ROWS.length + " rows");
     window.__EXPORT_ROWS = rows;
   }
   function csv() {
